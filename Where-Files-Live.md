@@ -1,6 +1,6 @@
 **In short**
 
-The item card explains one change; STATUS explains the whole project. Rules, briefs, reports, and scripts each have a separate home. The master owns the shared project record while item sessions work in isolated checkouts (`docs/loop.md`, “Files,” “Sessions,” and “Branches, worktrees and commits”).
+The item card explains one change; STATUS explains the whole project. Rules, briefs, reports, and scripts each have a separate home. Masters own their area's project record while item sessions work in isolated checkouts (`docs/loop.md`, “Files,” “Sessions,” and “Branches, worktrees and commits”).
 
 # Where Files Live
 
@@ -30,7 +30,7 @@ The purpose and ownership of these files are defined in `docs/loop.md`, “Files
 | Location or example | Purpose and lifetime | Source |
 |---|---|---|
 | `.coord/STATUS.md` | Master-owned state and plan on dev; uncommitted edits ride the next item commit, or a `chore: status` commit at the end of the day if nothing lands | `docs/loop.md`, Branches |
-| .coord/roadmap.html (generated) | Local view of STATUS; rebuilt by hooks, reloads every three seconds | `docs/loop.md`, Rules; `.claude/settings.json` |
+| `tools/roadmap/index.html`, `tools/roadmap/eras.json` | Live overview page and its era list, served at http://localhost:47811 by `tools/roadmap-serve.ps1` | [Roadmap Portal](Roadmap-Portal) |
 | `.coord/templates/item.md` | Blank card: Request, Findings, Plan, Files, Contracts, Approve, For Codex, Check, Hand test | Template headings |
 | `.coord/templates/findings.md` | Read-only audit prompt | Template role and final-message sections |
 | `.coord/templates/scan.md` | Snapshot scout prompt and research format | Template opening and headings |
@@ -52,11 +52,13 @@ Only a user-authorized docs/tooling item can run without a worktree; that blocks
 
 The dev launcher builds under build/dev and uses build/testdata for app home, with a separate dev identity and badge. One dev copy runs at a time. A moved notes-folder pointer still needs checking for disposable data before hand testing. The installed copy uses real data and is upgraded only on request (`docs/dev-loop.md`, “Installed and dev copies” and “Dev copy”; `AGENTS.md`, “Rules”).
 
+Master notes live in gitignored `.coord/directors/<slug>.md` and are restored after compaction by `tools/director-notes.ps1` (`docs/loop.md`, "Sessions").
+
 ## Sources
 
 - `AGENTS.md`, `CLAUDE.md`, `docs/loop.md` — authority, ownership, and layout.
 - `docs/agents.md`, `docs/dev-loop.md`, `docs/coding.md`, `docs/decisions.md`, `docs/glossary.md` — specialist rules.
 - `.claude/skills/next-task/SKILL.md`, `.claude/skills/scan-backlog/SKILL.md`, `.claude/skills/review-task/SKILL.md`, `.claude/skills/merge-task/SKILL.md`, `.claude/skills/roadmap/SKILL.md` — command instructions.
 - `.coord/templates/item.md`, `.coord/templates/findings.md`, `.coord/templates/scan.md`, `.coord/templates/review.md`, `.coord/templates/round.md` — payloads.
-- `.coord/STATUS.md`, .coord/roadmap.html (generated), `.coord/lessons.md`, `.claude/settings.json`, `.coord/tools/codex-run.sh` — shared records and hooks.
+- `.coord/STATUS.md`, `tools/roadmap/index.html`, `.coord/lessons.md`, `.claude/settings.json`, `.coord/tools/codex-run.sh` — shared records and hooks.
 - `.coord/tasks/Loop2-loop-v3-1.md`, `.coord/reports/Loop2-loop-v3-1-rehearsal.md` — examples on this branch.

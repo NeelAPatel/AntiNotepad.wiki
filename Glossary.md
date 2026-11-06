@@ -4,6 +4,8 @@ An item is one agreed change; a phase is one stage of doing it. A chat, an AI ru
 
 # Glossary
 
+Loop version is **v5.1.0**: major changes cover phases or roles, minor changes add checks or routes, and patch changes affect chat output only (`docs/loop.md`, "Sessions"; `docs/glossary.md`).
+
 ## Work and checks
 
 Definitions in this table come from `docs/glossary.md`, “Work and the loop,” with operational detail from `docs/loop.md`, “Phases,” “Rules,” and “IDs and numbering.”
@@ -32,8 +34,8 @@ Definitions in this table come from `docs/glossary.md`, “Work and the loop,”
 | Backlog scan | Read-only research in a detached dev snapshot |
 | Scan delta | Compare earlier research with current dev before using it |
 | Loop-lint | Check live loop instructions and references for inconsistency |
-| Loop freeze | Pause new Loop items until about five app items merge; later rule changes require repeated misses |
-| Loop version | v3.1 is the process version, separate from a Loop item ID; major changes alter phases/roles, minor changes add checks/routes |
+| Loop freeze | Lifted; loop rules change after a repeated miss or at the user's request |
+| Loop version | v5.1.0 is the process version, separate from a Loop item ID; major changes alter phases/roles, minor changes add checks/routes, patch changes affect chat output only |
 
 RETEST detail comes from `tools/catch-up.ps1` and `.claude/skills/review-task/SKILL.md`, step 5. See [Parallel and Branches](Parallel-and-Branches) and [Backlog Scans](Backlog-Scans).
 
@@ -43,13 +45,13 @@ These definitions follow `docs/glossary.md`, “People and sessions,” `docs/lo
 
 | Term | Plain meaning |
 |---|---|
-| Master | One Claude main chat coordinating planning and Merge; its model is not fixed in the rules |
-| Loop discussion chat | Optional observer beside the master; runs no item unless the user hands it one |
+| Master | Top-level Claude chat for one area (app, loop); plans, dispatches and alone merges to dev and main |
+| Master notes | `.coord/directors/<slug>.md`, gitignored; reloaded into the master after a context compaction |
 | Sub-session / sub-chat | Linked Claude chat for one item's step; sidebar title and status card show its role |
 | Scout / auditor | Scout reads evidence; auditor launches and relays a read-only Codex Findings run |
 | Builder / reviewer / tester | Sonnet medium roles for Build, Check, and Hand test; normally one chat renamed as it advances |
 | Codex director | Headless Sol medium run that delegates implementation and obtains lens review |
-| Codex worker | Luna xhigh subagent or wrapper worker-tier run; distinct from a Claude sub-chat |
+| Codex role | `quick`, `terra`, `worker`, `director`, `reviewer`, `backup`: model and effort picked by the job (`docs/agents.md`) |
 | Lens reviewer | Codex subagent checking proven logic, coupling, and reliability problems |
 | Fresh reviewer | Separate headless Codex run used at Check for Medium/High |
 | Design reviewer | Read-only Opus Claude subagent checking architecture for High |
